@@ -829,7 +829,9 @@ fn fetch_diff_and_stats(
 
     let mut diff_stats = String::new();
 
-    let total_changes = insertions + deletions;
+    // At least 1: a commit can change no lines (a mode change, an empty
+    // file, a binary file), and the proportions below divide by this.
+    let total_changes = (insertions + deletions).max(1);
 
     for diff in &diffs {
         let local_changes = diff.insertions + diff.deletions;
